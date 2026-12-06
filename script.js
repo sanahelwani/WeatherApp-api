@@ -5,12 +5,12 @@ const searchBtn = document.querySelector(".search button");
 const weatherIcon = document.querySelector(".weather-icon")
 
 async function checkWeather (city) {
-  try{
+ 
     const response = await fetch(apiUrl +city + `&appid=${apiKey}`);
     var data =await response.json();
     document.querySelector(".city").innerHTML= data.name;
     document.querySelector(".temp").innerHTML= Math.round(data.main.temp) + "°C" ;
-    document.querySelector(".humidity").innerHTML=data.main.humidity + "%" ;
+   document.querySelector(".humidity").innerHTML=data.main.humidity + "%" ;
     document.querySelector(".wind").innerHTML=data.wind.speed + "km/h" ;
     if(data.weather[0].main=="Clouds"){
       weatherIcon.src = "images/clouds.png";
@@ -27,12 +27,11 @@ async function checkWeather (city) {
         else if(data.weather[0].main=="Mist"){
         weatherIcon.src="images/mist.png";
     }
-    document.querySelector(".weather").Style.display ="block";
-}
-    catch(error){
-        console.error("مشكلة بالنت", error);
-        alert("gjgg");
+    const weatherEl= document.querySelector(".weather");
+    if(weatherEl){
+        weatherEl.style.display="block"
     }
+
 }
 searchBtn.addEventListener("click", ()=>{
 checkWeather (searchBox.value);
