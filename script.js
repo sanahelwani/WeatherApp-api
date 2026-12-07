@@ -179,7 +179,7 @@ async function checkWeather(longitude, latitude, city) {
     const minelements = [...document.querySelectorAll(".min")];
     for (const element of minelements) {
         if (data.daily.temperature_2m_min[i] !== undefined) {
-            element.innerHTML = Math.round(data.daily.temperature_2m_min[i]);
+            element.innerHTML = Math.round(data.daily.temperature_2m_min[i] + "°C");
         }
         i++;
     }
@@ -188,7 +188,7 @@ async function checkWeather(longitude, latitude, city) {
     const maxElements = [...document.querySelectorAll(".max")];
     for (const element of maxElements) {
         if (data.daily.temperature_2m_max[i] !== undefined) {
-            element.innerHTML = Math.round(data.daily.temperature_2m_max[i]);
+            element.innerHTML = Math.round(data.daily.temperature_2m_max[i] +"°C");
         }
         i++;
     }
