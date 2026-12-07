@@ -95,7 +95,76 @@ body {
     margin-top: -6px;
 }
 
+.forecast {
+    margin-top: 40px;
+    text-align: right;
+}
+
+.forecast h3 {
+    margin-bottom: 4px;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.forecast-note {
+    margin-bottom: 16px;
+    color: rgb(255 255 255 / 75%);
+    font-size: 12px;
+}
+
+.forecast-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.forecast-day {
+    padding: 14px 8px;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 12%);
+    text-align: center;
+}
+
+.forecast-date {
+    min-height: 24px;
+    font-size: 13px;
+}
+
+.forecast-day img {
+    width: 42px;
+    height: 42px;
+    margin: 8px 0;
+    object-fit: contain;
+}
+
+.forecast-temperatures {
+    display: flex;
+    justify-content: space-around;
+    gap: 4px;
+}
+
+.forecast-temperature {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.forecast-temperature span {
+    color: rgb(255 255 255 / 75%);
+    font-size: 11px;
+}
+
+.forecast-temperature strong {
+    font-size: 17px;
+    font-weight: 500;
+}
+
 @media (max-width:426px) {
+    .card {
+        padding: 30px 20px;
+    }
+
     .search button img {
         width: 25px;
     }
@@ -114,6 +183,18 @@ body {
     .col img {
         width: 40px;
         margin-bottom: 20px;
+    }
+
+    .forecast-list {
+        gap: 8px;
+    }
+
+    .forecast-day {
+        padding: 12px 4px;
+    }
+
+    .forecast-date {
+        font-size: 12px;
     }
 }
 .weather{
