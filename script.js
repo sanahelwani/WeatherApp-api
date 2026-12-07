@@ -1,6 +1,6 @@
 const apiKey="897669f2e68b543f5fecaef6766b18df";
 const apiUrl = "https://geocoding-api.open-meteo.com/v1/search?count=1&language=ar";
-const apiweather = "https://api.open-meteo.com/v1/forecast?latitude=34.72405&longitude=36.72559&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto"
+const apiweather = "https://api.open-meteo.com/v1/forecast?current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto"
 const cityInput = document.querySelector("#city-input");
 const searchBtn = document.querySelector("#search-btn");
 
@@ -32,7 +32,7 @@ async function checkWeather(longitude, latitude,city) {
     document.querySelector(".weather1-icon").src=getWeatherImage(data.current.weather_code);
     const weatherelements=[...document.querySelectorAll(".weather-icon")];
     let i=0;
-    for(element of weatherelements)
+    for(const element of weatherelements)
     {
         element.src=getWeatherImage(data.daily.weather_code[i]);
         i++;
@@ -40,14 +40,14 @@ async function checkWeather(longitude, latitude,city) {
     i=0;
     //document.querySelector(".wind").innerHTML = data.current.wind_speed_10m;
     const minelements = [...document.querySelectorAll(".min")];
-    for (element of minelements) {
+    for (const element of minelements) {
         element.innerHTML= Math.round(data.daily.temperature_2m_min[i]);
         i++;
     }
 
     i=0;
     const maxElements = [...document.querySelectorAll(".max")];
-    for (element of maxElements) {
+    for (const element of maxElements) {
         element.innerHTML = Math.round(data.daily.temperature_2m_max[i]);
         i++;
     }
