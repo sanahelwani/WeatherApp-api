@@ -6,6 +6,80 @@ const cityInput = document.querySelector("#city-input") || document.querySelecto
 const searchBtn = document.querySelector("#search-btn") || document.querySelector(".search button");
 const errorMsg = document.querySelector(".error-message");
 const weatherBox = document.querySelector(".weather");
+const saveCityBtn = document.querySelector("#save-city-btn");
+const savedCitiesList = document.querySelector("#saved-cities-list");
+
+const MAX_SAVED_CITIES = 3;
+const STORAGE_KEY = "savedWeatherCities";
+let currentDisplayedCity = "";
+
+function getSavedCities() {
+    try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(stored) ? stored.slice(0, MAX_SAVED_CITIES) : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function setSavedCities(cities) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cities.slice(0, MAX_SAVED_CITIES)));
+}
+
+function renderSavedCities() {
+    if (!savedCitiesList) return;
+    const cities = getSavedCities();
+    savedCitiesList.innerHTML = "";
+
+    cities.forEach((cityName) => {
+        const chip = document.createElement("div");
+        chip.className = "saved-city-chip";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "saved-city-name";
+        nameSpan.textContent = cityName;
+        nameSpan.addEventListener("click", () => {
+            if (cityInput) cityInput.value = cityName;
+            hideError();
+            checkCoordinates(cityName);
+        });
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "remove-saved-city";
+        removeBtn.textContent = "×";
+        removeBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const updated = getSavedCities().filter((c) => c !== cityName);
+            setSavedCities(updated);
+            renderSavedCities();
+        });
+
+        chip.appendChild(nameSpan);
+        chip.appendChild(removeBtn);
+        savedCitiesList.appendChild(chip);
+    });
+}
+
+if (saveCityBtn) {
+    saveCityBtn.addEventListener("click", () => {
+        const cityToSave = (currentDisplayedCity || (cityInput ? cityInput.value.trim() : "")).trim();
+        if (!cityToSave) {
+            alert("ابحث عن مدينة أولاً لتتمكن من حفظها");
+            return;
+        }
+
+        let cities = getSavedCities().filter((c) => c.toLowerCase() !== cityToSave.toLowerCase());
+        cities.unshift(cityToSave);
+
+        if (cities.length > MAX_SAVED_CITIES) {
+            cities = cities.slice(0, MAX_SAVED_CITIES);
+        }
+
+        setSavedCities(cities);
+        renderSavedCities();
+    });
+}
 
 function showError(message) {
     if (weatherBox) {
@@ -78,6 +152,8 @@ async function checkWeather(longitude, latitude, city) {
     const responseweather = await fetch(apiweather + `&longitude=${longitude}&latitude=${latitude}`);
     var data = await responseweather.json();
 
+    currentDisplayedCity = city;
+
     const cityEl = document.querySelector(".city");
     const tempEl = document.querySelector(".temp");
     const humidityEl = document.querySelector(".humidity");
@@ -85,9 +161,9 @@ async function checkWeather(longitude, latitude, city) {
     const mainIconEl = document.querySelector(".weather1-icon") || document.querySelector(".weather-icon");
 
     if (cityEl) cityEl.innerHTML = `${city}`;
-    if (tempEl) tempEl.innerHTML = Math.round(data.current.temperature_2m);
-    if (humidityEl) humidityEl.innerHTML = data.current.relative_humidity_2m;
-    if (windEl) windEl.innerHTML = data.current.wind_speed_10m;
+    if (tempEl) tempEl.innerHTML = Math.round(data.current.temperature_2m) + "°C";
+    if (humidityEl) humidityEl.innerHTML = data.current.relative_humidity_2m + "%";
+    if (windEl) windEl.innerHTML = data.current.wind_speed_10m + "km/h";
     if (mainIconEl) mainIconEl.src = getWeatherImage(data.current.weather_code);
 
     const weatherelements = [...document.querySelectorAll(".forecast-day .weather-icon, .weather-icon")];
@@ -137,3 +213,5 @@ function getWeatherImage(code) {
     }
     return "images/clouds.png";
 }
+
+renderSavedCities();
