@@ -1,148 +1,127 @@
 <!doctype html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Weather App</title>
     <link rel="stylesheet" href="style.css" />
-  </head>
+</head>
 
-  <body>
+<body>
     <div class="card">
-      <div class="search">
-        <input
-          id="city-input"
-          type="text"
-          placeholder="City Name"
-          spellcheck="false"
-        />
-        <button id="search-btn">
-          <img src="images/search.png" />
-        </button>
-      </div>
-      <div class="saved-cities-bar">
-        <button type="button" id="save-city-btn" class="save-city-btn">
-          حفظ المدينة
-        </button>
-        <div id="saved-cities-list" class="saved-cities-list"></div>
-      </div>
-      <div class="weather">
-        <img src="images/rain.png" class="weather1-icon" />
-        <h1 class="temp">22°C</h1>
-        <h2 class="city">Syria</h2>
-        <div class="details">
-          <div class="col">
-            <img src="images/humidity.png" />
-            <div>
-              <p class="humidity">50%</p>
-              <p>Humidity</p>
-            </div>
-          </div>
-
-          <div class="col">
-            <img src="/images/windspeed.png" class="weat" />
-            <div>
-              <p class="wind">15 km/h</p>
-              <p>Wind Speed</p>
-            </div>
-          </div>
+        <div class="search">
+            <input id="city-input" type="text" placeholder="City Name" spellcheck="false" />
+            <button id="search-btn">
+                <img src="images/search.png" />
+            </button>
         </div>
-
-        <section class="forecast" dir="rtl">
-          <!-- توقعات الطقس للأيام القادمة -->
-          <div class="forecast-list">
-            <article class="forecast-day">
-              <p class="forecast-date">غدًا</p>
-              <img
-                src="images/clear.png"
-                alt="سماء صافية"
-                class="weather-icon"
-              />
-              <div class="forecast-temperatures">
-                <p class="forecast-temperature">
-                  <span>العظمى</span><strong class="max">24°</strong>
-                </p>
-                <p class="forecast-temperature">
-                  <span>الصغرى</span><strong class="min">16°</strong>
-                </p>
-              </div>
-            </article>
-            <article class="forecast-day">
-              <p class="forecast-date">بعد غد</p>
-              <img
-                src="images/clouds.png"
-                alt="غائم جزئيًا"
-                class="weather-icon"
-              />
-              <div class="forecast-temperatures">
-                <p class="forecast-temperature">
-                  <span>العظمى</span><strong class="max">22°</strong>
-                </p>
-                <p class="forecast-temperature">
-                  <span>الصغرى</span><strong class="min">15°</strong>
-                </p>
-              </div>
-            </article>
-            <article class="forecast-day">
-              <p class="forecast-date">بعد 3 أيام</p>
-              <img src="images/rain.png" alt="ممطر" class="weather-icon" />
-              <div class="forecast-temperatures">
-                <p class="forecast-temperature">
-                  <span>العظمى</span><strong class="max">19°</strong>
-                </p>
-                <p class="forecast-temperature">
-                  <span>الصغرى</span><strong class="min">13°</strong>
-                </p>
-              </div>
-            </article>
-            <article class="forecast-day">
-              <p class="forecast-date">بعد 4 أيام</p>
-              <img src="images/drizzle.png" alt="رذاذ" class="weather-icon" />
-              <div class="forecast-temperatures">
-                <p class="forecast-temperature">
-                  <span>العظمى</span><strong class="max">20°</strong>
-                </p>
-                <p class="forecast-temperature">
-                  <span>الصغرى</span><strong class="min">14°</strong>
-                </p>
-              </div>
-            </article>
-            <article class="forecast-day">
-              <p class="forecast-date">بعد 5 أيام</p>
-              <img
-                src="images/clouds.png"
-                alt="غائم جزئيًا"
-                class="weather-icon"
-              />
-              <div class="forecast-temperatures">
-                <p class="forecast-temperature">
-                  <span>العظمى</span><strong class="max">21°</strong>
-                </p>
-                <p class="forecast-temperature">
-                  <span>الصغرى</span><strong class="min">15°</strong>
-                </p>
-              </div>
-            </article>
-            <article class="forecast-day">
-              <p class="forecast-date">بعد 6 أيام</p>
-              <img
-                src="images/clear.png"
-                alt="سماء صافية"
-                class="weather-icon"
-              />
-              <div class="forecast-temperatures">
-                <p class="forecast-temperature">
-                  <span>العظمى</span><strong class="max">23°</strong>
-                </p>
-                <p class="forecast-temperature">
-                  <span>الصغرى</span><strong class="min">16°</strong>
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-      </div>
+        <div class="saved-cities-bar">
+    <button type="button" id="save-city-btn" class="save-city-btn">حفظ المدينة</button>
+    <div id="saved-cities-list" class="saved-cities-list"></div>
     </div>
-  </body>
-  <script src="script.js"></script>
+        <div class="weather">
+            <img src="images/rain.png" class="weather1-icon" />
+            <h1 class="temp">22°C</h1>
+            <h2 class="city">Syria</h2>
+            <div class="details">
+                <div class="col">
+                    <img src="images/humidity.png" />
+                    <div>
+                        <p class="humidity">50%</p>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <img src="images/wind.png" class="weather-icon"/>
+                    <div>
+                        <p class="wind">15 km/h</p>
+                        <p>Wind Speed</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="forecast" dir="rtl">
+                <!-- توقعات الطقس للأيام القادمة -->
+                <div class="forecast-list">
+                    <article class="forecast-day">
+                        <p class="forecast-date">اليوم</p>
+                        <img src="images/clear.png" alt="سماء صافية" class="weather-icon"/>
+                        <div class="forecast-temperatures">
+                            <p class="forecast-temperature">
+                                <span>العظمى</span><strong class="max">24°</strong>
+                            </p>
+                            <p class="forecast-temperature">
+                                <span>الصغرى</span><strong class="min">16°</strong>
+                            </p>
+                        </div>
+                    </article>
+                    <article class="forecast-day">
+                        <p class="forecast-date">غداً </p>
+                        <img src="images/clouds.png" alt="غائم جزئيًا" class="weather-icon"/>
+                        <div class="forecast-temperatures">
+                            <p class="forecast-temperature">
+                                <span>العظمى</span><strong class="max">22°</strong>
+                            </p>
+                            <p class="forecast-temperature">
+                                <span>الصغرى</span><strong class="min">15°</strong>
+                            </p>
+                        </div>
+                    </article>
+                    <article class="forecast-day">
+                        <p class="forecast-date">  بعد غد</p>
+                        <img src="images/rain.png" alt="ممطر" class="weather-icon" />
+                        <div class="forecast-temperatures">
+                            <p class="forecast-temperature">
+                                <span>العظمى</span><strong class="max">19°</strong>
+                            </p>
+                            <p class="forecast-temperature">
+                                <span>الصغرى</span><strong class="min">13°</strong>
+                            </p>
+                        </div>
+                    </article>
+                    <article class="forecast-day">
+                        <p class="forecast-date"> بعد 3 ايام </p>
+                        <img src="images/drizzle.png" alt="رذاذ" class="weather-icon" />
+                        <div class="forecast-temperatures">
+                            <p class="forecast-temperature">
+                                <span>العظمى</span><strong class="max">20°</strong>
+                            </p>
+                            <p class="forecast-temperature">
+                                <span>الصغرى</span><strong class="min">14°</strong>
+                            </p>
+                        </div>
+                    </article>
+                    <article class="forecast-day">
+                        <p class="forecast-date"> بعد 4 ايام </p>
+                        <img src="images/clouds.png" alt="غائم جزئيًا" class="weather-icon"/>
+                        <div class="forecast-temperatures">
+                            <p class="forecast-temperature">
+                                <span>العظمى</span><strong class="max">21°</strong>
+                            </p>
+                            <p class="forecast-temperature">
+                                <span>الصغرى</span><strong class="min">15°</strong>
+                            </p>
+                        </div>
+                    </article>
+                    <article class="forecast-day">
+                        <p class="forecast-date">بعد 5 ايام  </p>
+                        <img src="images/clear.png" alt="سماء صافية" class="weather-icon"/>
+                        <div class="forecast-temperatures">
+                            <p class="forecast-temperature">
+                                <span>العظمى</span><strong class="max">23°</strong>
+                            </p>
+                            <p class="forecast-temperature">
+                                <span>الصغرى</span><strong class="min">16°</strong>
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+<script src="script.js"></script>
+
 </html>

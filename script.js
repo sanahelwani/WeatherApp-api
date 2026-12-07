@@ -170,8 +170,8 @@ async function checkWeather(longitude, latitude, city) {
     let i = 0;
     for (const element of weatherelements) {
         
-        if (data.daily.weather_code[i+1] !== undefined) {
-            element.src = getWeatherImage(data.daily.weather_code[i+1]);
+        if (data.daily.weather_code[i] !== undefined) {
+            element.src = getWeatherImage(data.daily.weather_code[i]);
         }
         i++;
     }
@@ -180,8 +180,8 @@ async function checkWeather(longitude, latitude, city) {
     const minelements = [...document.querySelectorAll(".min")];
     for (const element of minelements) {
       
-        if (data.daily.temperature_2m_min[i+1] !== undefined) {
-            element.innerHTML = Math.round(data.daily.temperature_2m_min[i+1] )+ "°";
+        if (data.daily.temperature_2m_min[i] !== undefined) {
+            element.innerHTML = Math.round(data.daily.temperature_2m_min[i] )+ "°";
         }
         i++;
     }
@@ -190,11 +190,24 @@ async function checkWeather(longitude, latitude, city) {
     const maxElements = [...document.querySelectorAll(".max")];
     for (const element of maxElements) {
        
-        if (data.daily.temperature_2m_max[i+1] !== undefined) {
-            element.innerHTML = Math.round(data.daily.temperature_2m_max[i+1] )+ "°";
+        if (data.daily.temperature_2m_max[i] !== undefined) {
+            element.innerHTML = Math.round(data.daily.temperature_2m_max[i] )+ "°";
         }
         i++;
     }
+    const dateEls = [...document.querySelectorAll(".forecast-list .forecast-date")];
+    const daysArabic = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+    dateEls.forEach((el, idx) => {
+        const dayIndex = idx ;
+        const dateStr = data.daily?.time?.[dayIndex];
+        if (dateStr) {
+            const dateObj = new Date(`${dateStr}T12:00:00`);
+            if (!Number.isNaN(dateObj.getTime())) {
+                el.textContent = daysArabic[dateObj.getDay()];
+            }
+        }
+    });
 }
 
 function getWeatherImage(code) {
