@@ -169,8 +169,9 @@ async function checkWeather(longitude, latitude, city) {
     const weatherelements = [...document.querySelectorAll(".forecast-day .weather-icon, .weather-icon")];
     let i = 0;
     for (const element of weatherelements) {
-        if (data.daily.weather_code[i] !== undefined) {
-            element.src = getWeatherImage(data.daily.weather_code[i]);
+        
+        if (data.daily.weather_code[i+1] !== undefined) {
+            element.src = getWeatherImage(data.daily.weather_code[i+1]);
         }
         i++;
     }
@@ -178,9 +179,9 @@ async function checkWeather(longitude, latitude, city) {
     i = 0;
     const minelements = [...document.querySelectorAll(".min")];
     for (const element of minelements) {
-       
-        if (data.daily.temperature_2m_min[i] !== undefined) {
-            element.innerHTML = Math.round(data.daily.temperature_2m_min[i] )+ "°";
+      
+        if (data.daily.temperature_2m_min[i+1] !== undefined) {
+            element.innerHTML = Math.round(data.daily.temperature_2m_min[i+1] )+ "°";
         }
         i++;
     }
@@ -189,8 +190,8 @@ async function checkWeather(longitude, latitude, city) {
     const maxElements = [...document.querySelectorAll(".max")];
     for (const element of maxElements) {
        
-        if (data.daily.temperature_2m_max[i] !== undefined) {
-            element.innerHTML = Math.round(data.daily.temperature_2m_max[i] )+ "°";
+        if (data.daily.temperature_2m_max[i+1] !== undefined) {
+            element.innerHTML = Math.round(data.daily.temperature_2m_max[i+1] )+ "°";
         }
         i++;
     }
